@@ -1,0 +1,79 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Next.js Security Demo Metrics",
+    "tags": ["nextjs", "security", "demo"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "API Requests",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [
+          {
+            "expr": "rate(nextjs_api_requests_total[5m])",
+            "legendFormat": "{{method}} {{endpoint}} {{status}}"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Comments Created",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 6, "x": 12, "y": 0},
+        "targets": [
+          {
+            "expr": "nextjs_comments_created_total"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "XSS Attempts",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 6, "x": 18, "y": 0},
+        "targets": [
+          {
+            "expr": "nextjs_xss_attempts_total"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Endpoints Accessed",
+        "type": "table",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "targets": [
+          {
+            "expr": "nextjs_endpoints_accessed"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Unique Endpoints Count",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 6, "x": 12, "y": 8},
+        "targets": [
+          {
+            "expr": "nextjs_unique_endpoints_total"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "API Response Time",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 6, "x": 18, "y": 8},
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(nextjs_api_response_time_seconds_bucket[5m]))"
+          }
+        ]
+      }
+    ],
+    "time": {"from": "now-1h", "to": "now"},
+    "refresh": "5s"
+  }
+}

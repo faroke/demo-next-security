@@ -1,0 +1,17 @@
+id: nextjs-reflected-xss-demo
+
+info:
+  name: Reflected XSS in Next.js API
+  author: demo
+  severity: high
+  description: Simple reflected XSS vulnerability for demo purposes
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/comments?comment=<script>alert(1)</script>"
+
+    matchers:
+      - type: word
+        words:
+          - "<script>alert(1)</script>"
